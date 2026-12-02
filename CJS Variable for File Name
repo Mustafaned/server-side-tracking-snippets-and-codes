@@ -1,0 +1,31 @@
+function() {
+  /* SY_FileNameFromURL (by Syed Yasir) */
+  var url = {{Click URL}};
+  if (!url || typeof url !== 'string') return undefined;
+
+  try {
+    // 1) Remove hash and query
+    var clean = url.split('#')[0].split('?')[0];
+    // 2) Normalize backslashes (in rare cases) and trim trailing slashes
+    clean = clean.replace(/\\/g, '/').replace(/\/+$/, '');
+
+    // 3) Split by "/" and get last segment
+    var last = clean.split('/').pop();
+
+    // 4) If nothing left, bail out
+    if (!last) return undefined;
+
+    // 5) Decode URI parts (handles %20 etc). Wrap in try to avoid malformed decode
+    try {
+      last = decodeURIComponent(last);
+    } catch (e) {
+      // keep as-is if decode fails
+    }
+
+    // 6) Return final file name (e.g., "report.final.v2.pdf")
+    return last || undefined;
+
+  } catch (e) {
+    return undefined;
+  }
+}
